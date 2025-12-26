@@ -16,19 +16,15 @@ public class CatalogPage {
 
     public CatalogPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
-    // LOCALIZADORES DE PANTALLA
-
-    // Campo de búsqueda (EditText con placeholder "Buscar productos...")
     private WebElement getSearchField() {
         return driver.findElement(
                 AppiumBy.className("android.widget.EditText")
         );
     }
 
-    // Filtro "Todos"
     private WebElement getCategoryFilterTodos() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -37,7 +33,6 @@ public class CatalogPage {
         );
     }
 
-    // Filtro por categoría específica (ej: "Electrónica", "Ropa")
     private WebElement getCategoryFilter(String category) {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -46,9 +41,7 @@ public class CatalogPage {
         );
     }
 
-    // Lista de productos en el catálogo (obtener todos los TextView con nombres de productos)
     private List<WebElement> getProductList() {
-        // Los nombres de productos están como TextViews dentro de los items de la lista
         return driver.findElements(
                 AppiumBy.androidUIAutomator(
                         "new UiSelector().className(\"android.widget.TextView\").textMatches(\".*(?:Laptop|Mouse|Teclado|Monitor|Audífonos|Cámara|Impresora|Tablet).*\")"
@@ -56,7 +49,6 @@ public class CatalogPage {
         );
     }
 
-    // Obtener productos por texto
     private List<WebElement> getProductsByText(String productName) {
         return driver.findElements(
                 AppiumBy.androidUIAutomator(
@@ -65,7 +57,6 @@ public class CatalogPage {
         );
     }
 
-    // Título del catálogo (header "Productos")
     private WebElement getCatalogTitle() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -74,48 +65,35 @@ public class CatalogPage {
         );
     }
 
-    // ACCIONES DE LOS ELEMENTOS
-
-    // Navegar al catálogo - en realidad ya estamos en el catálogo después del login
-    // El catálogo es la página de inicio (Home)
     public void navigateToCatalog() {
-        // El catálogo ES la página de inicio, solo verificamos que esté visible
         wait.until(ExpectedConditions.visibilityOf(getCatalogTitle()));
     }
 
-    // Buscar producto por nombre
     public void searchProduct(String productName) {
         wait.until(ExpectedConditions.visibilityOf(getSearchField()));
         getSearchField().click();
         getSearchField().clear();
         getSearchField().sendKeys(productName);
 
-        // Esperar a que se filtren los resultados (la búsqueda es en tiempo real)
         try {
-            Thread.sleep(1000);
+            Thread.sleep(500);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
     }
 
-    // Filtrar por categoría (hacer clic en el filtro de categoría)
     public void filterByCategory(String category) {
         try {
-            // Hacer clic en la categoría específica
             WebElement categoryButton = getCategoryFilter(category);
             wait.until(ExpectedConditions.elementToBeClickable(categoryButton));
             categoryButton.click();
 
-            // Esperar a que se aplique el filtro
-            Thread.sleep(1500);
+            Thread.sleep(800);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
     }
 
-    // VALIDACIONES
-
-    // Verificar que la lista de productos es visible
     public boolean isProductListDisplayed() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getCatalogTitle()));
@@ -125,7 +103,6 @@ public class CatalogPage {
         }
     }
 
-    // Verificar que se encontraron productos con el texto buscado
     public boolean productsContainText(String text) {
         try {
             List<WebElement> products = getProductsByText(text);
@@ -135,7 +112,6 @@ public class CatalogPage {
         }
     }
 
-    // Obtener la cantidad de productos mostrados
     public int getProductCount() {
         try {
             return getProductList().size();
@@ -144,16 +120,13 @@ public class CatalogPage {
         }
     }
 
-    // Verificar que todos los productos son de una categoría específica
     public boolean allProductsAreFromCategory(String category) {
         try {
-            // Verificar que hay productos después del filtro
             List<WebElement> products = getProductList();
             if (products.isEmpty()) {
                 return false;
             }
 
-            // Verificar que el filtro de la categoría está seleccionado (checked)
             WebElement categoryFilter = getCategoryFilter(category);
             return categoryFilter.isDisplayed();
         } catch (Exception e) {
@@ -161,7 +134,6 @@ public class CatalogPage {
         }
     }
 
-    // Verificar que estamos en la página del catálogo
     public boolean isCatalogPageDisplayed() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getCatalogTitle()));

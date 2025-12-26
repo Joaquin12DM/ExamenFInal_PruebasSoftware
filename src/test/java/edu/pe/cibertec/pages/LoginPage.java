@@ -11,7 +11,7 @@ public class LoginPage {
     public LoginPage(AndroidDriver driver){
         this.driver = driver;
     }
-    // LOCALIZADORES DE PANTALLA
+
     private WebElement getEmailField(){
         return  driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -29,8 +29,6 @@ public class LoginPage {
     }
 
     private WebElement getLoginButton(){
-        // Buscar el View clickeable que contiene el texto "Iniciar Sesión"
-        // Este es el enfoque más confiable para encontrar el botón en Compose
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
                         "new UiSelector().text(\"Iniciar Sesión\")"
@@ -38,7 +36,6 @@ public class LoginPage {
         );
     }
 
-    // ACCIONES DE LOS ELEMENTOS
 
     public void enterEmail(String email){
         getEmailField().click();
@@ -55,21 +52,13 @@ public class LoginPage {
 
     public void clickLoginButton (){
         try {
-            System.out.println("⌨️ Ocultando teclado virtual...");
-            // Ocultar el teclado antes de hacer clic en el botón
             driver.hideKeyboard();
-            Thread.sleep(500);
+            Thread.sleep(300);
 
-            System.out.println("🔍 Buscando botón 'Iniciar Sesión'...");
             WebElement loginButton = getLoginButton();
-            System.out.println("✅ Botón 'Iniciar Sesión' encontrado");
-
             loginButton.click();
-            System.out.println("✅ Click en botón 'Iniciar Sesión' ejecutado");
-            Thread.sleep(500);
+            Thread.sleep(300);
         } catch (Exception e) {
-            System.out.println("❌ Error al presionar el botón de login: " + e.getMessage());
-            e.printStackTrace();
             throw new RuntimeException("No se pudo hacer clic en el botón de login", e);
         }
     }
@@ -80,9 +69,6 @@ public class LoginPage {
         clickLoginButton();
     }
 
-    // VALIDACIONES
-
-    // Verificar que estamos en la pantalla de login
     public boolean isLoginPageDisplayed() {
         try {
             return getEmailField().isDisplayed() &&
@@ -93,7 +79,6 @@ public class LoginPage {
         }
     }
 
-    // Verificar si hay un mensaje de error visible
     public boolean isErrorMessageDisplayed() {
         try {
             WebElement errorMessage = driver.findElement(
@@ -107,7 +92,6 @@ public class LoginPage {
         }
     }
 
-    // Obtener el texto del mensaje de error
     public String getErrorMessageText() {
         try {
             WebElement errorMessage = driver.findElement(

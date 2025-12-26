@@ -15,12 +15,9 @@ public class CheckoutPage {
 
     public CheckoutPage(AndroidDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
-    // LOCALIZADORES DE PANTALLA
-
-    // Título de la página de Checkout
     private WebElement getCheckoutTitle() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -29,7 +26,6 @@ public class CheckoutPage {
         );
     }
 
-    // Sección de Dirección de envío
     private WebElement getShippingAddressTitle() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -38,7 +34,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de dirección
     private WebElement getAddressField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -47,7 +42,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de ciudad
     private WebElement getCityField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -56,7 +50,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de código postal
     private WebElement getPostalCodeField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -65,7 +58,6 @@ public class CheckoutPage {
         );
     }
 
-    // Título de método de pago
     private WebElement getPaymentMethodTitle() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -74,7 +66,6 @@ public class CheckoutPage {
         );
     }
 
-    // Radio button de Tarjeta de crédito/débito
     private WebElement getCreditCardRadioButton() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -83,7 +74,6 @@ public class CheckoutPage {
         );
     }
 
-    // Radio button de Yape
     private WebElement getYapeRadioButton() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -92,7 +82,6 @@ public class CheckoutPage {
         );
     }
 
-    // Radio button de Contraentrega
     private WebElement getCashOnDeliveryRadioButton() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -101,7 +90,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de número de tarjeta
     private WebElement getCardNumberField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -110,7 +98,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de fecha de expiración (MM/YY)
     private WebElement getExpiryDateField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -119,7 +106,6 @@ public class CheckoutPage {
         );
     }
 
-    // Campo de CVV
     private WebElement getCvvField() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -128,7 +114,6 @@ public class CheckoutPage {
         );
     }
 
-    // Resumen del pedido
     private WebElement getOrderSummaryTitle() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -137,7 +122,6 @@ public class CheckoutPage {
         );
     }
 
-    // Subtotal
     private WebElement getSubtotalValue() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -146,7 +130,6 @@ public class CheckoutPage {
         ).findElement(AppiumBy.xpath("following-sibling::android.widget.TextView[1]"));
     }
 
-    // Total
     private WebElement getTotalValue() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -155,9 +138,7 @@ public class CheckoutPage {
         ).findElement(AppiumBy.xpath("following-sibling::android.widget.TextView[1]"));
     }
 
-    // Botón de confirmar compra
     private WebElement getConfirmPurchaseButton() {
-        // Buscar directamente por el TextView "Confirmar Compra"
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
                         "new UiSelector().text(\"Confirmar Compra\").className(\"android.widget.TextView\")"
@@ -165,9 +146,7 @@ public class CheckoutPage {
         );
     }
 
-    // Mensaje de éxito
     private WebElement getSuccessMessage() {
-        // Buscar por "pedido confirmado" o "compra exitosa" o cualquier variante
         try {
             return driver.findElement(
                     AppiumBy.androidUIAutomator(
@@ -175,7 +154,6 @@ public class CheckoutPage {
                     )
             );
         } catch (Exception e) {
-            // Fallback: buscar cualquier mensaje que contenga "confirmado" o "exitoso"
             return driver.findElement(
                     AppiumBy.androidUIAutomator(
                             "new UiSelector().textMatches(\".*confirmado.*|.*exitoso.*\").className(\"android.widget.TextView\")"
@@ -184,7 +162,6 @@ public class CheckoutPage {
         }
     }
 
-    // Mensaje de error o alerta
     private WebElement getErrorMessage() {
         return driver.findElement(
                 AppiumBy.androidUIAutomator(
@@ -193,48 +170,37 @@ public class CheckoutPage {
         );
     }
 
-    // ACCIONES DE LOS ELEMENTOS
-
-    // Ingresar dirección de envío (simplificado - solo dirección)
     public void enterShippingAddress(String address) {
         wait.until(ExpectedConditions.visibilityOf(getShippingAddressTitle()));
 
-        // Ingresar dirección
         getAddressField().click();
         getAddressField().clear();
         getAddressField().sendKeys(address);
     }
 
-    // Limpiar el campo de dirección (para tests que validan campo vacío)
     public void clearShippingAddress() {
         wait.until(ExpectedConditions.visibilityOf(getShippingAddressTitle()));
 
-        // Limpiar dirección
         getAddressField().click();
         getAddressField().clear();
     }
 
-    // Ingresar dirección de envío completa
     public void enterShippingAddressComplete(String address, String city, String postalCode) {
         wait.until(ExpectedConditions.visibilityOf(getShippingAddressTitle()));
 
-        // Ingresar dirección
         getAddressField().click();
         getAddressField().clear();
         getAddressField().sendKeys(address);
 
-        // Ingresar ciudad
         getCityField().click();
         getCityField().clear();
         getCityField().sendKeys(city);
 
-        // Ingresar código postal
         getPostalCodeField().click();
         getPostalCodeField().clear();
         getPostalCodeField().sendKeys(postalCode);
     }
 
-    // Seleccionar método de pago
     public void selectPaymentMethod(String paymentMethod) {
         wait.until(ExpectedConditions.visibilityOf(getPaymentMethodTitle()));
 
@@ -256,7 +222,6 @@ public class CheckoutPage {
         }
     }
 
-    // Ingresar datos de tarjeta
     public void enterCardDetails(String cardNumber, String expiryDate, String cvv) {
         wait.until(ExpectedConditions.visibilityOf(getCardNumberField()));
 
@@ -273,12 +238,8 @@ public class CheckoutPage {
         getCvvField().sendKeys(cvv);
     }
 
-    // Confirmar la compra
     public void confirmPurchase() {
         try {
-            System.out.println("🔍 Intentando confirmar compra...");
-
-            // Hacer scroll usando scrollIntoView directamente hacia el texto "Confirmar Compra"
             try {
                 driver.findElement(
                         AppiumBy.androidUIAutomator(
@@ -286,13 +247,10 @@ public class CheckoutPage {
                                 ".scrollIntoView(new UiSelector().text(\"Confirmar Compra\"))"
                         )
                 );
-                System.out.println("✅ Scroll hacia 'Confirmar Compra' completado");
             } catch (Exception scrollEx) {
-                System.out.println("⚠️ scrollIntoView falló, intentando swipe manual...");
-                // Swipe manual si scrollIntoView no funciona
-                int startX = 540; // Centro horizontal
-                int startY = 1800; // Desde abajo
-                int endY = 600; // Hacia arriba
+                int startX = 540;
+                int startY = 1800;
+                int endY = 600;
 
                 for (int i = 0; i < 5; i++) {
                     driver.findElement(
@@ -300,36 +258,24 @@ public class CheckoutPage {
                                     "new UiScrollable(new UiSelector().scrollable(true)).scrollForward()"
                             )
                     );
-                    Thread.sleep(500);
+                    Thread.sleep(300);
                 }
             }
 
-            // Esperar a que el botón sea visible
-            Thread.sleep(1500);
+            Thread.sleep(800);
 
-            // Buscar y hacer clic en el botón "Confirmar Compra"
             WebElement confirmButton = driver.findElement(
                     AppiumBy.androidUIAutomator(
                             "new UiSelector().text(\"Confirmar Compra\").className(\"android.widget.TextView\")"
                     )
             );
 
-            System.out.println("✅ Botón 'Confirmar Compra' encontrado");
-
-            // Hacer clic en el botón
             confirmButton.click();
-
-            System.out.println("✅ Click en botón 'Confirmar Compra' realizado exitosamente");
         } catch (Exception e) {
-            System.err.println("❌ Error al hacer clic en 'Confirmar Compra': " + e.getMessage());
-            e.printStackTrace();
             throw new RuntimeException("No se pudo hacer clic en el botón de confirmar compra", e);
         }
     }
 
-    // VALIDACIONES
-
-    // Verificar que estamos en la página de checkout
     public boolean isCheckoutPageDisplayed() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getCheckoutTitle()));
@@ -339,7 +285,6 @@ public class CheckoutPage {
         }
     }
 
-    // Verificar que el mensaje de compra exitosa es visible
     public boolean isSuccessMessageDisplayed() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getSuccessMessage()));
@@ -349,7 +294,6 @@ public class CheckoutPage {
         }
     }
 
-    // Obtener el texto del mensaje de éxito
     public String getSuccessMessageText() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getSuccessMessage()));
@@ -359,7 +303,6 @@ public class CheckoutPage {
         }
     }
 
-    // Verificar que hay un mensaje de error
     public boolean isErrorMessageDisplayed() {
         try {
             return getErrorMessage().isDisplayed();
@@ -368,7 +311,6 @@ public class CheckoutPage {
         }
     }
 
-    // Verificar que el campo de dirección está vacío
     public boolean isAddressFieldEmpty() {
         try {
             String addressText = getAddressField().getText();
@@ -378,7 +320,6 @@ public class CheckoutPage {
         }
     }
 
-    // Verificar que el total es visible
     public boolean isTotalDisplayed() {
         try {
             return getTotalValue().isDisplayed();
@@ -387,7 +328,6 @@ public class CheckoutPage {
         }
     }
 
-    // Obtener el valor del total
     public String getTotalAmount() {
         try {
             wait.until(ExpectedConditions.visibilityOf(getTotalValue()));
